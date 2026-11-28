@@ -9,8 +9,9 @@ cd /home/z/my-project
 BEIJING_NOW=$(TZ='Asia/Shanghai' date '+%F %T')
 
 # ── 凭据自愈（回收常态化对策）：文件丢失时从 .git/config 带凭据 remote 静默重建 ──
+# 注意 sed 锚点必须前后 .*（20261128 教训：丢锚点会把 URL 前后缀粘进密码）
 if [ ! -f .gitee_推送凭据 ]; then
-  cred_of() { git remote get-url "$1" 2>/dev/null | sed -nE 's#://[^:@/]+:([^@]+)@#\1#p'; }
+  cred_of() { git remote get-url "$1" 2>/dev/null | sed -nE 's#.*://[^:@/]+:([^@]+)@.*#\1#p'; }
   _zp=$(cred_of origin); _z2=$(cred_of zhipu2); _tp=$(cred_of tempo)
   if [ -n "$_zp" ] && [ -n "$_z2" ] && [ -n "$_tp" ]; then
     umask 077; printf 'zhipu_pass=%s\nzhipu2_pass=%s\ntempo_pat=%s\n' "$_zp" "$_z2" "$_tp" > .gitee_推送凭据
