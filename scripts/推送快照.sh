@@ -56,11 +56,13 @@ else
   timeout 150 git push tempo main:zhipu_main 2>/dev/null && echo "通道A兜底完成(tempo zhipu_main)" || echo "通道A全失败——历史安全在本地,下轮自动补推"
 fi
 
-# ── 通道B：zhipu5「主仓镜像/」一级大目录（文件级快照；zhipu2 旧镜像冻结）──
+# ── 通道B：zhipu5「主仓镜像/」一级大目录（文件级快照，分支=镜像；main 分支留给通道A的 git 历史）──
 if [ ! -d zhipu5镜像/.git ]; then
   echo "zhipu5 镜像仓缺失，静默克隆 ..."
-  timeout 300 git clone --quiet "https://oauth2:${ZHIPU2_PASS}@gitee.com/zz237/zhipu5.git" zhipu5镜像 \
-    && echo "克隆完成" || { echo "zhipu5 克隆失败，通道B中止"; exit 0; }
+  timeout 300 git clone --quiet --branch 镜像 "https://oauth2:${ZHIPU2_PASS}@gitee.com/zz237/zhipu5.git" zhipu5镜像 \
+    || { timeout 300 git clone --quiet "https://oauth2:${ZHIPU2_PASS}@gitee.com/zz237/zhipu5.git" zhipu5镜像 \
+        && git -C zhipu5镜像 checkout --orphan 镜像 2>/dev/null && git -C zhipu5镜像 rm -rf --quiet . 2>/dev/null; } \
+    || { echo "zhipu5 克隆失败，通道B中止"; exit 0; }
 fi
 git ls-files --cached --others --exclude-standard -z \
   | while IFS= read -r -d '' f; do [ -f "$f" ] && printf '%s\0' "$f"; done > /tmp/镜像清单.lst
@@ -68,9 +70,9 @@ mkdir -p zhipu5镜像/主仓镜像
 rsync -a --delete --from0 --files-from=/tmp/镜像清单.lst /home/z/my-project/ zhipu5镜像/主仓镜像/
 git -C zhipu5镜像 add -A 主仓镜像
 sentinel /home/z/my-project/zhipu5镜像 || { git -C zhipu5镜像 reset; exit 1; }
-git -C zhipu5镜像 commit -q -m "主仓镜像同步 ${BEIJING_NOW}（通道B·zhipu5）" 2>/dev/null || true
-if timeout 300 git -C zhipu5镜像 push origin main 2>/dev/null; then
-  echo "通道B完成(zhipu5 主仓镜像/)"
+git -C zhipu5镜像 commit -q -m "主仓镜像同步 ${BEIJING_NOW}（通道B·zhipu5镜像分支）" 2>/dev/null || true
+if timeout 300 git -C zhipu5镜像 push origin 镜像:镜像 2>/dev/null; then
+  echo "通道B完成(zhipu5 镜像分支·主仓镜像/)"
 else
   echo "通道B推送失败——镜像保留本地 zhipu5镜像（下次自动补推）"
 fi
