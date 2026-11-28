@@ -1,0 +1,10 @@
+[package]
+name = "h5i-db-query"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+parquet = "54"
+
+[profile.release]
+opt-level = 2
