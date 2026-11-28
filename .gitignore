@@ -45,6 +45,7 @@ archive_归档/tmpo对照_实机版基线/
 ctp测试/md_probe_16ip/lib/
 # zhipu2 容灾仓工作目录（独立 git 仓库，防嵌套递归提交）
 zhipu2_容灾仓/
+zhipu5镜像/
 # 运行期临时
 tool-results/
 *.log.bak
