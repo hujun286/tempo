@@ -64,3 +64,9 @@ url = "https://gitee.com/zz237_admin/ibx_fork.git"
 commit = "1693d1a"
 date = "2026-11-27"
 用途 = "免 ibgateway 的 IBKR Rust 通道参考（AGPL+逆向风险，只研究不依赖）"
+
+# h5i-db（2026-11-28 代理B核实：crates.io 无 bin；python wheel h5i-db 0.1.6 腾讯镜像可装，probe7.py 可复跑）
+url = "https://github.com/Koukyosyumei/h5i-db"
+版本 = "0.1.6 (pip wheel)"
+用途 = "量化研究时序库：Arrow/Parquet 版本化内核+DataFusion 查询层+ASOF join；回测底座候选"
+克隆命令 = "git clone https://ghfast.top/https://github.com/Koukyosyumei/h5i-db.git"
