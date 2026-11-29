@@ -65,3 +65,7 @@ flow/
 ctp测试/md_probe_16ip/flow/
 advisory-db_fork/
 tmpo上游/
+
+# KVM凭据与密钥(永不入库)
+.kvm_凭据
+.ssh_kv/
